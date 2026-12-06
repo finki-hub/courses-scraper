@@ -33,7 +33,7 @@ FIRST_UNMIGRATED_OLD_ID: Final = 16339
 EXIT_REFUSED: Final = 2
 EXIT_TEMPORARY: Final = 75
 
-# Sent with every request, the CAS login included.
+# Sent with every request to CAS and the Courses instances.
 USER_AGENT: Final = (
     "courses-scraper/0.1.0 "
     "(+https://github.com/finki-hub/courses-scraper; profile export)"
