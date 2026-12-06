@@ -12,7 +12,7 @@ from requests.auth import AuthBase
 from urllib3.util.retry import Retry
 
 from app.auth import InstanceCookies
-from app.constants import COL_ID, Selectors
+from app.constants import COL_ID, USER_AGENT, Selectors
 from app.profile_outcomes import (
     TRANSPORT_FAILURE_RATE_THRESHOLD,
     TRANSPORT_FAILURE_THRESHOLD,
@@ -54,10 +54,6 @@ __all__ = (
 )
 
 REQUEST_TIMEOUT: Final = (5, 15)
-USER_AGENT: Final = (
-    "courses-scraper/0.1.0 "
-    "(+https://github.com/finki-hub/courses-scraper; profile export)"
-)
 RETRYABLE_STATUSES: Final = frozenset({429, 500, 502, 503, 504})
 
 

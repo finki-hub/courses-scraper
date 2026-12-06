@@ -11,6 +11,8 @@ from urllib.parse import urlencode, urljoin, urlsplit
 import requests
 from bs4 import BeautifulSoup
 
+from app.constants import USER_AGENT
+
 CAS_LOGIN_URL: Final = "https://cas.finki.ukim.mk/cas/login"
 REQUEST_TIMEOUT: Final = (5, 15)
 MAX_SERVICE_REDIRECTS: Final = 5
@@ -22,7 +24,14 @@ __all__ = (
     "InstanceCookies",
     "ManualCookies",
     "authenticate_instance",
+    "create_cas_session",
 )
+
+
+def create_cas_session() -> requests.Session:
+    session = requests.Session()
+    session.headers["User-Agent"] = USER_AGENT
+    return session
 
 
 @dataclass(frozen=True, slots=True)
@@ -160,7 +169,7 @@ def _follow_service_redirects(
 def authenticate_instance(
     credentials: CasCredentials,
     base_url: str,
-    session_factory: Callable[[], requests.Session] = requests.Session,
+    session_factory: Callable[[], requests.Session] = create_cas_session,
 ) -> InstanceCookies:
     service_url = f"{base_url}/login/index.php"
     cas_url = f"{CAS_LOGIN_URL}?{urlencode({'service': service_url})}"

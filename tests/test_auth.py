@@ -1,3 +1,4 @@
+from inspect import signature
 from unittest.mock import MagicMock, call
 
 import pytest
@@ -237,3 +238,15 @@ def test_authenticate_instance_rejects_credential_replaying_redirect() -> None:
         )
 
     assert caught.value.reason is auth.CasAuthenticationFailure.UNSAFE_REDIRECT
+
+
+def test_cas_session_identifies_the_scraper() -> None:
+    # Given the session the CAS login uses by default.
+    default = signature(auth.authenticate_instance).parameters["session_factory"]
+    assert default.default is auth.create_cas_session
+    with auth.create_cas_session() as session:
+        # Then it sends the scraper's User-Agent, like the profile requests.
+        assert session.headers["User-Agent"] == (
+            "courses-scraper/0.1.0 "
+            "(+https://github.com/finki-hub/courses-scraper; profile export)"
+        )
